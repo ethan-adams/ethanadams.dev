@@ -85,9 +85,7 @@
 <section class="status" aria-labelledby="status-heading">
   <div class="status-head">
     <h2 id="status-heading">Live status</h2>
-    <span class="meta">
-      auto-refreshes every 60s{updatedAt ? ` · updated ${fmtTime(updatedAt)}` : ''}
-    </span>
+    <span class="meta">{updatedAt ? `updated ${fmtTime(updatedAt)}` : ''}</span>
   </div>
 
   <div class="panel">
@@ -96,7 +94,7 @@
         <span class="dot" class:on={running} class:off={!running && !metricsError} class:unknown={metricsError}></span>
         <span class="box-name">{lightsail?.name ?? 'portfolio-backend'}</span>
         <span class="box-sub">
-          {#if metricsError}metrics unavailable{:else}{lightsail?.state ?? '…'}{lightsail?.region ? ` · ${lightsail.region}` : ''}{/if}
+          {#if metricsError}metrics unavailable{:else}{lightsail?.state ?? '…'}{/if}
         </span>
       </div>
       <dl class="metrics">
