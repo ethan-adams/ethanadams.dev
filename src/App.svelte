@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { projects } from './lib/data/projects';
   import { theme } from './lib/stores/theme';
+  import StatusPanel from './lib/StatusPanel.svelte';
 
   const links = [
     { label: 'Resume', href: '/resume.pdf', icon: 'resume', external: true },
@@ -74,6 +75,8 @@
       {/each}
     </nav>
   </section>
+
+  <StatusPanel />
 
   <section class="projects" aria-labelledby="projects-heading">
     <h2 id="projects-heading">Projects</h2>
