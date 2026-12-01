@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
+  import { parseMetrics, type Lightsail, type Point } from './metrics';
 
   // Static-hub compliant: all client-side. The aggregator Worker does the one
   // privileged thing (AWS-signed Lightsail time series); the browser pings each
@@ -7,18 +8,6 @@
   const METRICS_URL = 'https://portfolio-metrics.ethanadams.workers.dev/metrics';
   const HEALTH = [{ key: 'mandarin', label: 'Mandarin', url: 'https://mandarin-backend.ethanadams.workers.dev/health' }];
   const REFRESH_MS = 60_000;
-
-  type Point = { t: number; v: number };
-  type Series = { unit: string; latest: number | null; points: Point[] };
-  type Lightsail = {
-    name: string;
-    state: string | null;
-    bundle: string | null;
-    region: string | null;
-    cpu: Series;
-    netIn: Series;
-    netOut: Series;
-  };
 
   let lightsail = $state<Lightsail | null>(null);
   let windowMinutes = $state(180);
@@ -31,9 +20,9 @@
     try {
       const res = await fetch(METRICS_URL, { cache: 'no-store' });
       if (!res.ok) throw new Error(String(res.status));
-      const data = await res.json();
+      const data = parseMetrics(await res.json());
       lightsail = data.lightsail;
-      windowMinutes = data.windowMinutes ?? 180;
+      windowMinutes = data.windowMinutes;
       updatedAt = data.updatedAt;
       metricsError = false;
     } catch {
