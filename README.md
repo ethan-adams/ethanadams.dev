@@ -48,7 +48,7 @@ You need Node 22 or newer.
 ```bash
 npm ci
 npm run dev        # http://localhost:5173
-npm run verify     # svelte-check, then a production build
+npm run verify     # svelte-check, tests, then a production build
 ```
 
 CI runs `npm run verify` on every push, plus gitleaks and CodeQL. Vercel deploys
