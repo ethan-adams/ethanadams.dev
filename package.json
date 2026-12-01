@@ -12,7 +12,7 @@
     "verify": "npm run check && npm run build"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "^6.2.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tsconfig/svelte": "^5.0.5",
     "@types/node": "^24.6.0",
     "svelte": "^5.55.7",
